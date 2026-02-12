@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Клумба — Магнитогорск</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#F6F4F1;
+  --text:#1C1C1C;
+  --accent:#B89C7D;
+  --line:#E5DFD8;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif; background:var(--bg); color:var(--text);}
+
+
+/* HERO */
+.hero{
+  position: relative;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #1C1C1C;
+  /* Светлый фон для HERO */
+  background: linear-gradient(rgba(246,244,241,0.7), rgba(246,244,241,0.7)),
+    url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+}
+
+.hero::after{
+  content:"";
+  position:absolute; inset:0;
+  background:rgba(246,244,241,0.2); /* лёгкое затемнение для контраста текста */
+}
+
+.hero-content{position: relative; z-index:2;}
+.logo-img{width:180px; margin-bottom:25px;}
+.slogan{font-size:20px; margin-bottom:30px; letter-spacing:1px;}
+.button{
+  padding:14px 40px; border:1px solid #1C1C1C; color:#1C1C1C; text-decoration:none;
+  text-transform:uppercase; font-size:13px; transition:.3s;
+}
+.button:hover{background:#B89C7D; color:#fff;}
+
+/* SECTION */
+section{padding:90px 10%; border-top:1px solid var(--line);}
+.section-title{font-family:'Playfair Display',serif; font-size:30px; text-align:center; margin-bottom:50px;}
+
+.social-cards{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+.card{
+  background:#fff;
+  border-radius:16px;
+  padding:20px;
+  width:200px;
+  text-align:center;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+  transition:0.3s;
+  text-decoration:none;
+  color:var(--text);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.card img{
+  width:50px;
+  height:50px;
+  margin-bottom:15px;
+}
+.card h4{
+  font-family:'Playfair Display',serif;
+  margin-bottom:8px;
+  font-size:18px;
+}
+.card p{
+  font-size:14px;
+  color:#666;
+}
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 8px 25px rgba(0,0,0,0.15);
+  border:2px solid var(--accent);
+}
+@media(max-width:768px){
+  .card{width:140px; padding:15px;}
+  .card img{width:40px; height:40px;}
+  .card h4{font-size:16px;}
+  .card p{font-size:12px;}
+}
+
+/* КАРУСЕЛЬ */
+.carousel{overflow:hidden; position:relative; max-width:1100px; margin:auto;}
+.track{display:flex; transition:transform .6s ease; gap:30px;}
+.slide{
+  min-width:350px; height:400px; background:#fff; border-radius:18px;
+  padding:20px; box-shadow:0 5px 20px rgba(0,0,0,.05);
+  display:flex; justify-content:center; align-items:center;
+}
+
+/* Миниатюры */
+.thumbnails{
+  display:flex; justify-content:center; gap:15px; margin-top:20px;
+}
+.thumbnails img{
+  width:80px; height:80px; object-fit:cover; border-radius:8px; cursor:pointer;
+  border:2px solid transparent; transition:.3s;
+}
+.thumbnails img.active{border-color:var(--accent); transform:scale(1.05);}
+
+/* Кнопки */
+.carousel-btn{
+  position:absolute; top:50%; transform:translateY(-50%);
+  background:rgba(0,0,0,0.3); color:#fff; border:none; font-size:25px;
+  padding:10px 15px; cursor:pointer; border-radius:50%;
+  z-index:5;
+}
+.carousel-btn:hover{background:rgba(0,0,0,0.6);}
+.prev-btn{left:10px;}
+.next-btn{right:10px;}
+
+/* MAP */
+.map-container{border-radius:18px; overflow:hidden; filter:grayscale(100%);}
+
+/* FOOTER */
+footer{background:#111; color:#aaa; text-align:center; padding:25px 0; font-size:14px; letter-spacing:1px;}
+
+/* ADAPTIVE */
+@media(max-width:768px){
+  .hero{height:75vh;} .logo-img{width:140px;}
+  .slide{min-width:280px; height:300px;}
+  section{padding:60px 5%;}
+  .carousel-btn{font-size:20px; padding:8px 12px;}
+  .thumbnails img{width:60px; height:60px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <img src="logo.png" alt="Клумба" class="logo-img">
+    <div class="slogan">Цветы, которые говорят за вас</div>
+    <a href="https://flowwow.com/shop/klumbaf-8650/" target="_blank" class="button">Заказать</a>
+  </div>
+</div>
+
+<!-- СОЦСЕТИ -->
+<section>
+  <div class="section-title">Мы в соцсетях</div>
+  <div class="social-cards">
+    <a href="https://www.instagram.com/olga.klumba" target="_blank" class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram">
+      <div class="card-info">
+        <h4>Instagram</h4>
+        <p>Смотрите наши букеты и новинки</p>
+      </div>
+    </a>
+    <a href="https://vk.ru/klumba_mgn" target="_blank" class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/VK.com-logo.svg" alt="VK">
+      <div class="card-info">
+        <h4>VK</h4>
+        <p>Подписывайтесь и общайтесь с нами</p>
+      </div>
+    </a>
+    <a href="https://t.me/olga_klumba" target="_blank" class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram">
+      <div class="card-info">
+        <h4>Telegram</h4>
+        <p>Узнавайте о новинках первыми</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- КАРУСЕЛЬ БУКЕТОВ -->
+<section>
+  <div class="section-title">Наши букеты</div>
+  <div class="carousel">
+    <button class="carousel-btn prev-btn">&#10094;</button>
+    <button class="carousel-btn next-btn">&#10095;</button>
+    <div class="track" id="track">
+      <!-- 6 фото (по 2 каждого букета) -->
+      <div class="slide"><img src="bouquet1.jpg" alt="Букет 1" style="width:100%; border-radius:12px;"></div>
+      <div class="slide"><img src="bouquet1_2.jpg" alt="Букет 1" style="width:100%; border-radius:12px;"></div>
+      <div class="slide"><img src="bouquet2.jpg" alt="Букет 2" style="width:100%; border-radius:12px;"></div>
+      <div class="slide"><img src="bouquet2_2.jpg" alt="Букет 2" style="width:100%; border-radius:12px;"></div>
+      <div class="slide"><img src="bouquet3.jpg" alt="Букет 3" style="width:100%; border-radius:12px;"></div>
+      <div class="slide"><img src="bouquet3_2.jpg" alt="Букет 3" style="width:100%; border-radius:12px;"></div>
+    </div>
+    <!-- Миниатюры -->
+    <div class="thumbnails">
+      <img src="bouquet1.jpg" alt="Букет 1" data-index="0" class="active">
+      <img src="bouquet2.jpg" alt="Букет 2" data-index="2">
+      <img src="bouquet3.jpg" alt="Букет 3" data-index="4">
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section>
+  <div class="section-title">Магнитогорск</div>
+  <div class="map-container">
+    <script type="text/javascript" charset="utf-8" async
+      src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A075a7eb8be9476fd2c0537518e14a0ed52fb7aa94bcc3688046e90a79ebd115a&amp;width=100%25&amp;height=400&amp;lang=ru_RU&amp;scroll=true">
+    </script>
+  </div>
+</section>
+
+<footer>Клумба 2023 | Магнитогорск | ☎ 8 982 322 84 85</footer>
+
+<script>
+const track = document.getElementById("track");
+let slides = Array.from(document.querySelectorAll(".slide"));
+const slideGap = 30;
+let index = 0;
+
+// клонируем слайды для бесконечной прокрутки
+slides.forEach(slide => {
+  const clone = slide.cloneNode(true);
+  track.appendChild(clone);
+});
+slides = Array.from(document.querySelectorAll(".slide"));
+
+// функция прокрутки
+function moveSlide(step=1){
+  index += step;
+  if(index >= slides.length) index = 0;
+  if(index < 0) index = slides.length - 1;
+  track.style.transition = "transform 0.6s ease";
+  track.style.transform = `translateX(-${index * (slides[0].offsetWidth + slideGap)}px)`;
+  updateThumbnails();
+}
+
+// автопрокрутка
+let interval = setInterval(()=>moveSlide(1), 4000);
+
+// свайп
+let startX = 0;
+track.addEventListener("touchstart", e => startX = e.touches[0].clientX);
+track.addEventListener("touchend", e => {
+  let endX = e.changedTouches[0].clientX;
+  if(startX - endX > 50) moveSlide(1);
+  if(endX - startX > 50) moveSlide(-1);
+});
+
+// кнопки
+document.querySelector(".prev-btn").addEventListener("click",()=>moveSlide(-1));
+document.querySelector(".next-btn").addEventListener("click",()=>moveSlide(1));
+
+// миниатюры
+const thumbs = document.querySelectorAll(".thumbnails img");
+function updateThumbnails(){
+  thumbs.forEach(t => t.classList.remove("active"));
+  // находим индекс букета
+  let activeIndex = index % 6;
+  if(activeIndex % 2 !== 0) activeIndex--; // первый из пары
+  thumbs[activeIndex/2].classList.add("active");
+}
+thumbs.forEach(t=>{
+  t.addEventListener("click", ()=>{
+    let idx = parseInt(t.getAttribute("data-index"));
+    index = idx;
+    track.style.transition = "transform 0.6s ease";
+    track.style.transform = `translateX(-${index * (slides[0].offsetWidth + slideGap)}px)`;
+    updateThumbnails();
+  });
+});
+</script>
+
+</body>
+</html>
